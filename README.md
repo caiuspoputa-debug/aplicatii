@@ -12,7 +12,7 @@ Adresa publicată: https://caiuspoputa-debug.github.io/aplicatii/
 - Frizerie iPhone: deschide PWA la adresa originală. Originea, manifestul, stocarea și service worker-ul aplicației rămân la locul lor.
 - Trust Android și iPhone: deschid instalatorul existent `trust-mc-apps/descarca/` cu platforma corespunzătoare. Parola și protecția descărcării sunt păstrate; acest depozit nu conține APK Trust necriptat sau parole.
 - SMS Forward Android: APK-ul semnat este servit din `downloads/sms-forward/1.5/`. Instrucțiunile de instalare și activare se găsesc în `sms-forward-instalare.html`; PIN-ul se comunică separat.
-- APK-ul semnat pentru FUCK NG Android 0.41 este servit din `downloads/fuck-ng-0.41.apk`. Activarea cere PIN-ul primit separat. Actualizările se instalează manual, cu confirmarea utilizatorului în Android.
+- APK-ul semnat pentru FUCK NG Android 0.42 este servit din `downloads/fuck-ng-0.42.apk`. Activarea cere PIN-ul primit separat. Aplicația descarcă și verifică actualizarea. Instalarea se confirmă în Android.
 
 `catalog.json` documentează versiunile, dimensiunile și SHA-256 verificate. Pentru o ediție viitoare, actualizează intrarea existentă și etichetele/linkurile din `index.html`, în loc să adaugi în pagină ediții mai vechi. Verifică ediția reală a APK-ului și linkul public înainte de publicare. Păstrează versiunea web distinctă de versiunea Android.
 

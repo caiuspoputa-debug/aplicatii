@@ -15,9 +15,9 @@ const expected = {
   'trust-iphone': ['1.27.0', 'https://caiuspoputa-debug.github.io/trust-mc-apps/descarca/?platform=iphone'],
   'geometrie-roti-android': ['0.4.4', 'https://github.com/caiuspoputa-debug/geometrie-roti/releases/download/v0.4.4/Geometrie-Roti-0.4.4.apk'],
   'sms-forward-android': ['1.5', 'https://caiuspoputa-debug.github.io/aplicatii/downloads/sms-forward/1.5/SMS-Automat-Principal-1.5.apk'],
-  'fuck-ng-android': ['0.41', 'https://caiuspoputa-debug.github.io/aplicatii/downloads/fuck-ng-0.41.apk']
+  'fuck-ng-android': ['0.42', 'https://caiuspoputa-debug.github.io/aplicatii/downloads/fuck-ng-0.42.apk']
 };
-const productFiles = ['index.html', 'styles.css', 'catalog.json', 'assets/mark.svg', 'sms-forward-instalare.html', 'sms-forward-android-update.json'].map(name => path.join(root, name));
+const productFiles = ['index.html', 'styles.css', 'catalog.json', 'assets/mark.svg', 'sms-forward-instalare.html', 'sms-forward-android-update.json', 'fuck-ng-android-update.json'].map(name => path.join(root, name));
 for (const name of ['sw.js', 'app.js', 'manifest.webmanifest', 'pwa-storage.js']) {
   const file = path.resolve(root, '../tool-upload-iphone/docs', name);
   if (fs.existsSync(file)) productFiles.push(file);
@@ -39,10 +39,19 @@ const fingerprints = productFiles.map(file => [file, hash(file)]);
     }
     const pontaj = catalog.apps.find(app => app.id === 'fuck-ng').android;
     assert.equal(pontaj.applicationId, 'ro.pontaj.asistat');
-    assert.equal(pontaj.versionCode, 41);
+    assert.equal(pontaj.versionCode, 42);
     assert.equal(pontaj.minSdk, 24);
     assert.equal(pontaj.activationPinRequired, true);
     assert.equal(pontaj.updatesRequireUserConfirmation, true);
+    const pontajFeed = JSON.parse(fs.readFileSync(path.join(root, 'fuck-ng-android-update.json'), 'utf8'));
+    const pontajApk = path.join(root, 'downloads', path.basename(new URL(pontaj.url).pathname));
+    assert.equal(pontajFeed.versionCode, pontaj.versionCode);
+    assert.equal(pontajFeed.versionName, pontaj.version);
+    assert.equal(pontajFeed.apkUrl, pontaj.url);
+    assert.equal(pontajFeed.bytes, pontaj.bytes);
+    assert.equal(pontajFeed.bytes, fs.statSync(pontajApk).size);
+    assert.equal(pontajFeed.sha256, pontaj.sha256);
+    assert.equal(pontajFeed.sha256, hash(pontajApk));
     const sms = catalog.apps.find(app => app.id === 'sms-forward').android;
     const smsFeed = JSON.parse(fs.readFileSync(path.join(root, 'sms-forward-android-update.json'), 'utf8'));
     const smsApk = path.join(root, 'downloads', 'sms-forward', '1.5', 'SMS-Automat-Principal-1.5.apk');
@@ -108,7 +117,7 @@ const fingerprints = productFiles.map(file => [file, hash(file)]);
     const pontajCard = page.locator('[data-app="fuck-ng"]');
     assert.equal(await pontajCard.locator('.platform').count(), 1);
     assert.match(await pontajCard.innerText(), /PIN-ul primit separat/);
-    assert.match(await pontajCard.innerText(), /confirmarea ta în Android/);
+    assert.match(await pontajCard.innerText(), /Confirmi instalarea în Android/);
     assert.equal(await page.locator('[data-app="trust"] a[href$=".apk"],[data-app="trust"] a[href*="releases/download"],[data-app="trust"] a[href*=".enc"]').count(), 0);
     const smsCard = page.locator('[data-app="sms-forward"]');
     assert.equal(await smsCard.locator('.platform').count(), 1);
