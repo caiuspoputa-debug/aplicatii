@@ -1,8 +1,8 @@
 {
-  "versionCode": 39,
-  "versionName": "0.39",
-  "apkUrl": "https://caiuspoputa-debug.github.io/aplicatii/downloads/fuck-ng-0.39.apk",
-  "sha256": "6fef6008d0e5909ab23f04154046eb9d4bb37abe6b360463f5e8e5353f388a3e",
-  "bytes": 131772,
-  "notes": "Activare cu PIN. Verificarea actualizărilor se face zilnic sau manual, din Meniu → Actualizări."
+  "versionCode": 41,
+  "versionName": "0.41",
+  "apkUrl": "https://caiuspoputa-debug.github.io/aplicatii/downloads/fuck-ng-0.41.apk",
+  "sha256": "fa6151e60d8987ef712be2bc96a4778526062d57343527af38dc61d754ef81f3",
+  "bytes": 135868,
+  "notes": "Alertă dacă verificarea pontajului se încheie după interval. Compatibilitate actualizată cu Android."
 }
