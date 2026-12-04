@@ -15,7 +15,7 @@ const expected = {
   'trust-iphone': ['1.27.0', 'https://caiuspoputa-debug.github.io/trust-mc-apps/descarca/?platform=iphone'],
   'geometrie-roti-android': ['0.4.4', 'https://github.com/caiuspoputa-debug/geometrie-roti/releases/download/v0.4.4/Geometrie-Roti-0.4.4.apk'],
   'sms-forward-android': ['1.5', 'https://caiuspoputa-debug.github.io/aplicatii/downloads/sms-forward/1.5/SMS-Automat-Principal-1.5.apk'],
-  'fuck-ng-android': ['1.0', 'https://caiuspoputa-debug.github.io/aplicatii/downloads/fuck-ng-1.0.apk']
+  'fuck-ng-android': ['1.1', 'https://caiuspoputa-debug.github.io/aplicatii/downloads/fuck-ng-1.1.apk']
 };
 const productFiles = ['index.html', 'styles.css', 'catalog.json', 'assets/mark.svg', 'sms-forward-instalare.html', 'sms-forward-android-update.json', 'fuck-ng-android-update.json'].map(name => path.join(root, name));
 for (const name of ['sw.js', 'app.js', 'manifest.webmanifest', 'pwa-storage.js']) {
@@ -39,14 +39,15 @@ const fingerprints = productFiles.map(file => [file, hash(file)]);
     }
     const pontaj = catalog.apps.find(app => app.id === 'fuck-ng').android;
     assert.equal(pontaj.applicationId, 'ro.pontaj.asistat');
-    assert.equal(pontaj.versionCode, 43);
-    assert.equal(pontaj.minSdk, 24);
+    assert.equal(pontaj.versionCode, 44);
+    assert.equal(pontaj.minSdk, 29);
     assert.equal(pontaj.activationPinRequired, true);
     assert.equal(pontaj.updatesRequireUserConfirmation, true);
     const pontajFeed = JSON.parse(fs.readFileSync(path.join(root, 'fuck-ng-android-update.json'), 'utf8'));
     const pontajApk = path.join(root, 'downloads', path.basename(new URL(pontaj.url).pathname));
     assert.equal(pontajFeed.versionCode, pontaj.versionCode);
     assert.equal(pontajFeed.versionName, pontaj.version);
+    assert.equal(pontajFeed.minSdk, pontaj.minSdk);
     assert.equal(pontajFeed.apkUrl, pontaj.url);
     assert.equal(pontajFeed.bytes, pontaj.bytes);
     assert.equal(pontajFeed.bytes, fs.statSync(pontajApk).size);
@@ -116,6 +117,7 @@ const fingerprints = productFiles.map(file => [file, hash(file)]);
     assert.equal(await page.locator('[data-app="salon"] .iphone,[data-download="salon-iphone"]').count(), 0);
     const pontajCard = page.locator('[data-app="fuck-ng"]');
     assert.equal(await pontajCard.locator('.platform').count(), 1);
+    assert.match(await pontajCard.innerText(), /Android 10\+/);
     assert.match(await pontajCard.innerText(), /PIN-ul primit separat/);
     assert.match(await pontajCard.innerText(), /Confirmi instalarea în Android/);
     assert.equal(await page.locator('[data-app="trust"] a[href$=".apk"],[data-app="trust"] a[href*="releases/download"],[data-app="trust"] a[href*=".enc"]').count(), 0);
