@@ -1,8 +1,8 @@
 {
-  "versionCode": 42,
-  "versionName": "0.42",
-  "apkUrl": "https://caiuspoputa-debug.github.io/aplicatii/downloads/fuck-ng-0.42.apk",
-  "sha256": "4e072e4277fcd31a49aee7ac72792f7d624b5476ed709fd038cb68997f49b6d6",
+  "versionCode": 43,
+  "versionName": "1.0",
+  "apkUrl": "https://caiuspoputa-debug.github.io/aplicatii/downloads/fuck-ng-1.0.apk",
+  "sha256": "5afbbc053aa040351fe42285bc929e241afff3e663d119e448af3bf730c4c1c6",
   "bytes": 139964,
-  "notes": "Actualizările se descarcă și se verifică în aplicație. Butonul Instalează actualizarea deschide instalatorul Android."
+  "notes": "Opțiune de alertă sonoră la orele din program când completarea automată e oprită. Găsești bifa în Meniu → Program automat."
 }

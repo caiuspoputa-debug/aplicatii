@@ -110,14 +110,14 @@
       "id": "fuck-ng",
       "name": "FUCK NG",
       "android": {
-        "version": "0.42",
-        "versionCode": 42,
+        "version": "1.0",
+        "versionCode": 43,
         "applicationId": "ro.pontaj.asistat",
         "bytes": 139964,
-        "sha256": "4e072e4277fcd31a49aee7ac72792f7d624b5476ed709fd038cb68997f49b6d6",
+        "sha256": "5afbbc053aa040351fe42285bc929e241afff3e663d119e448af3bf730c4c1c6",
         "signingCertificateSha256": "b30ded2b459ac32ba729fe24f383434190aa72ed9b20d6ea62f421535648e7f3",
         "minSdk": 24,
-        "url": "https://caiuspoputa-debug.github.io/aplicatii/downloads/fuck-ng-0.42.apk",
+        "url": "https://caiuspoputa-debug.github.io/aplicatii/downloads/fuck-ng-1.0.apk",
         "activationPinRequired": true,
         "updatesRequireUserConfirmation": true
       },

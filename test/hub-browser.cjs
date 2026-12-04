@@ -15,7 +15,7 @@ const expected = {
   'trust-iphone': ['1.27.0', 'https://caiuspoputa-debug.github.io/trust-mc-apps/descarca/?platform=iphone'],
   'geometrie-roti-android': ['0.4.4', 'https://github.com/caiuspoputa-debug/geometrie-roti/releases/download/v0.4.4/Geometrie-Roti-0.4.4.apk'],
   'sms-forward-android': ['1.5', 'https://caiuspoputa-debug.github.io/aplicatii/downloads/sms-forward/1.5/SMS-Automat-Principal-1.5.apk'],
-  'fuck-ng-android': ['0.42', 'https://caiuspoputa-debug.github.io/aplicatii/downloads/fuck-ng-0.42.apk']
+  'fuck-ng-android': ['1.0', 'https://caiuspoputa-debug.github.io/aplicatii/downloads/fuck-ng-1.0.apk']
 };
 const productFiles = ['index.html', 'styles.css', 'catalog.json', 'assets/mark.svg', 'sms-forward-instalare.html', 'sms-forward-android-update.json', 'fuck-ng-android-update.json'].map(name => path.join(root, name));
 for (const name of ['sw.js', 'app.js', 'manifest.webmanifest', 'pwa-storage.js']) {
@@ -39,7 +39,7 @@ const fingerprints = productFiles.map(file => [file, hash(file)]);
     }
     const pontaj = catalog.apps.find(app => app.id === 'fuck-ng').android;
     assert.equal(pontaj.applicationId, 'ro.pontaj.asistat');
-    assert.equal(pontaj.versionCode, 42);
+    assert.equal(pontaj.versionCode, 43);
     assert.equal(pontaj.minSdk, 24);
     assert.equal(pontaj.activationPinRequired, true);
     assert.equal(pontaj.updatesRequireUserConfirmation, true);
