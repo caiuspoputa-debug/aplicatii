@@ -5,13 +5,13 @@
       "id": "salon",
       "name": "Agenda Salon",
       "android": {
-        "version": "1.1.3",
-        "versionCode": 38,
-        "bytes": 3006307,
-        "url": "https://caiuspoputa-debug.github.io/aplicatii/downloads/salon/1.1.3/Agenda-Salon-1.1.3.apk",
-        "sha256": "b5e60ea4ebddfc9bd1421391893c1d2219a1c5c979dfdb76537282f50debd600",
-        "installationGuideUrl": "https://caiuspoputa-debug.github.io/aplicatii/downloads/salon/1.1.3/Agenda-Salon-Instalare.pdf",
-        "userGuideUrl": "https://caiuspoputa-debug.github.io/aplicatii/downloads/salon/1.1.3/Agenda-Salon-Utilizare.pdf"
+        "version": "1.1.7",
+        "versionCode": 42,
+        "bytes": 5186331,
+        "url": "https://caiuspoputa-debug.github.io/aplicatii/downloads/salon/1.1.7/Agenda-Salon-1.1.7.apk",
+        "sha256": "e63fd642c94a07549a7053bbd85f1e9679f102c3625dbf9354a592421ab1ee1d",
+        "installationGuideUrl": "https://caiuspoputa-debug.github.io/aplicatii/downloads/salon/1.1.7/Agenda-Salon-Instalare.pdf",
+        "userGuideUrl": "https://caiuspoputa-debug.github.io/aplicatii/downloads/salon/1.1.7/Agenda-Salon-Utilizare.pdf"
       },
       "iphone": null
     },
@@ -39,16 +39,16 @@
       "installationGuideUrl": "https://caiuspoputa-debug.github.io/tool-upload-iphone/ghid-instalare.pdf",
       "userGuideUrl": "https://caiuspoputa-debug.github.io/tool-upload-iphone/ghid-utilizare.pdf",
       "android": {
-        "version": "5.0.15",
-        "versionCode": 21,
-        "bytes": 2635172,
-        "url": "https://github.com/caiuspoputa-debug/tool-upload-iphone/releases/download/v5.0.15/Agenda-Frizerie-5.0.15.apk",
-        "sha256": "9c042993b95d087d98ed2ff1cfa054e2463ded0b45616e97da0190f76e893571",
+        "version": "5.0.17",
+        "versionCode": 23,
+        "bytes": 2762484,
+        "url": "https://github.com/caiuspoputa-debug/tool-upload-iphone/releases/download/v5.0.17/Agenda-Frizerie-5.0.17.apk",
+        "sha256": "1b749c46daa139d352ba22fb9178bbb21b62f8f2224e918fc99346db278e5773",
         "applicationId": "ro.caiuspoputa.agendafrizerie",
         "signingCertificateSha256": "95c79cbc9e68e31611c477f8cc27050a682b4ee616a5c25d6cbc40005f1d2bf6"
       },
       "iphone": {
-        "version": "5.0.15",
+        "version": "5.0.17",
         "type": "pwa",
         "url": "https://caiuspoputa-debug.github.io/tool-upload-iphone/"
       }
@@ -103,6 +103,23 @@
         "minSdk": 26,
         "url": "https://caiuspoputa-debug.github.io/aplicatii/downloads/sms-forward/1.5/SMS-Automat-Principal-1.5.apk",
         "installationGuideUrl": "https://caiuspoputa-debug.github.io/aplicatii/sms-forward-instalare.html"
+      },
+      "iphone": null
+    },
+    {
+      "id": "fuck-ng",
+      "name": "FUCK NG",
+      "android": {
+        "version": "1.1",
+        "versionCode": 44,
+        "applicationId": "ro.pontaj.asistat",
+        "bytes": 139964,
+        "sha256": "a43a41099f85e4b0a9b673dff22351e40374ab93f7aa79e4011b3fd8d621d407",
+        "signingCertificateSha256": "b30ded2b459ac32ba729fe24f383434190aa72ed9b20d6ea62f421535648e7f3",
+        "minSdk": 29,
+        "url": "https://caiuspoputa-debug.github.io/aplicatii/downloads/fuck-ng-1.1.apk",
+        "activationPinRequired": true,
+        "updatesRequireUserConfirmation": true
       },
       "iphone": null
     }

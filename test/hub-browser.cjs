@@ -7,16 +7,17 @@ const { createHash } = require('node:crypto');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
 const expected = {
-  'salon-android': ["1.1.3", "https://caiuspoputa-debug.github.io/aplicatii/downloads/salon/1.1.3/Agenda-Salon-1.1.3.apk"],
-  'husa-android': ["1.1.5", "https://caiuspoputa-debug.github.io/aplicatii/downloads/husa/1.1.5/Husa-Blocare-Ecran-1.1.5.apk"],
-  'frizerie-android': ['5.0.15', 'https://github.com/caiuspoputa-debug/tool-upload-iphone/releases/download/v5.0.15/Agenda-Frizerie-5.0.15.apk'],
-  'frizerie-iphone': ['5.0.15', 'https://caiuspoputa-debug.github.io/tool-upload-iphone/'],
+  'salon-android': ["1.1.7", "https://caiuspoputa-debug.github.io/aplicatii/downloads/salon/1.1.7/Agenda-Salon-1.1.7.apk"],
+  'husa-android': ["1.0.6", "https://caiuspoputa-debug.github.io/aplicatii/downloads/husa/1.0.6/Husa-Blocare-Ecran-1.0.6.apk"],
+  'frizerie-android': ['5.0.17', 'https://github.com/caiuspoputa-debug/tool-upload-iphone/releases/download/v5.0.17/Agenda-Frizerie-5.0.17.apk'],
+  'frizerie-iphone': ['5.0.17', 'https://caiuspoputa-debug.github.io/tool-upload-iphone/'],
   'trust-android': ['1.27', 'https://caiuspoputa-debug.github.io/trust-mc-apps/descarca/?platform=android'],
   'trust-iphone': ['1.27.0', 'https://caiuspoputa-debug.github.io/trust-mc-apps/descarca/?platform=iphone'],
   'geometrie-roti-android': ['0.4.4', 'https://github.com/caiuspoputa-debug/geometrie-roti/releases/download/v0.4.4/Geometrie-Roti-0.4.4.apk'],
-  'sms-forward-android': ['1.5', 'https://caiuspoputa-debug.github.io/aplicatii/downloads/sms-forward/1.5/SMS-Automat-Principal-1.5.apk']
+  'sms-forward-android': ['1.5', 'https://caiuspoputa-debug.github.io/aplicatii/downloads/sms-forward/1.5/SMS-Automat-Principal-1.5.apk'],
+  'fuck-ng-android': ['1.1', 'https://caiuspoputa-debug.github.io/aplicatii/downloads/fuck-ng-1.1.apk']
 };
-const productFiles = ['index.html', 'styles.css', 'catalog.json', 'assets/mark.svg', 'sms-forward-instalare.html', 'sms-forward-android-update.json'].map(name => path.join(root, name));
+const productFiles = ['index.html', 'styles.css', 'catalog.json', 'assets/mark.svg', 'sms-forward-instalare.html', 'sms-forward-android-update.json', 'fuck-ng-android-update.json'].map(name => path.join(root, name));
 for (const name of ['sw.js', 'app.js', 'manifest.webmanifest', 'pwa-storage.js']) {
   const file = path.resolve(root, '../tool-upload-iphone/docs', name);
   if (fs.existsSync(file)) productFiles.push(file);
@@ -29,13 +30,29 @@ const fingerprints = productFiles.map(file => [file, hash(file)]);
   const errors = [], external = [];
   try {
     const catalog = JSON.parse(fs.readFileSync(path.join(root, 'catalog.json'), 'utf8'));
-    assert.equal(catalog.apps.length, 6);
+    assert.equal(catalog.apps.length, 7);
     for (const app of catalog.apps) for (const platform of ['android', 'iphone']) {
-      if (['salon', 'husa', 'geometrie-roti', 'sms-forward'].includes(app.id) && platform === 'iphone') { assert.equal(app[platform], null); continue; }
+      if (['salon', 'husa', 'geometrie-roti', 'sms-forward', 'fuck-ng'].includes(app.id) && platform === 'iphone') { assert.equal(app[platform], null); continue; }
       const [version, url] = expected[app.id + '-' + platform];
       assert.equal(app[platform].version, version); assert.equal(app[platform].url, url);
       if (['trust', 'geometrie-roti'].includes(app.id)) assert.equal(app[platform].passwordProtected, true);
     }
+    const pontaj = catalog.apps.find(app => app.id === 'fuck-ng').android;
+    assert.equal(pontaj.applicationId, 'ro.pontaj.asistat');
+    assert.equal(pontaj.versionCode, 44);
+    assert.equal(pontaj.minSdk, 29);
+    assert.equal(pontaj.activationPinRequired, true);
+    assert.equal(pontaj.updatesRequireUserConfirmation, true);
+    const pontajFeed = JSON.parse(fs.readFileSync(path.join(root, 'fuck-ng-android-update.json'), 'utf8'));
+    const pontajApk = path.join(root, 'downloads', path.basename(new URL(pontaj.url).pathname));
+    assert.equal(pontajFeed.versionCode, pontaj.versionCode);
+    assert.equal(pontajFeed.versionName, pontaj.version);
+    assert.equal(pontajFeed.minSdk, pontaj.minSdk);
+    assert.equal(pontajFeed.apkUrl, pontaj.url);
+    assert.equal(pontajFeed.bytes, pontaj.bytes);
+    assert.equal(pontajFeed.bytes, fs.statSync(pontajApk).size);
+    assert.equal(pontajFeed.sha256, pontaj.sha256);
+    assert.equal(pontajFeed.sha256, hash(pontajApk));
     const sms = catalog.apps.find(app => app.id === 'sms-forward').android;
     const smsFeed = JSON.parse(fs.readFileSync(path.join(root, 'sms-forward-android-update.json'), 'utf8'));
     const smsApk = path.join(root, 'downloads', 'sms-forward', '1.5', 'SMS-Automat-Principal-1.5.apk');
@@ -87,7 +104,7 @@ const fingerprints = productFiles.map(file => [file, hash(file)]);
       assert(action.accessible && action.accessible.includes(action.version));
       assert.equal(action.platform, action.id.endsWith('iphone') ? 'iPhone' : 'Android');
       if (action.id.endsWith('iphone') || action.id.startsWith('trust-')) assert.equal(action.download, false);
-      if (['salon-android', 'husa-android', 'sms-forward-android'].includes(action.id)) assert.equal(action.download, true);
+      if (['salon-android', 'husa-android', 'sms-forward-android', 'fuck-ng-android'].includes(action.id)) assert.equal(action.download, true);
       if (action.target === '_blank') assert.match(action.rel, /(?:^|\s)noopener(?:\s|$)/);
     }
     assert.equal(await page.locator('[data-app="salon"] .platform').count(), 1);
@@ -98,6 +115,11 @@ const fingerprints = productFiles.map(file => [file, hash(file)]);
     assert.match(await frizerieCard.innerText(), /Caius Poputa/);
     assert.deepEqual(await frizerieCard.locator('.installation-guide').evaluateAll(links => links.map(link => link.href)), [frizerie.installationGuideUrl, frizerie.userGuideUrl]);
     assert.equal(await page.locator('[data-app="salon"] .iphone,[data-download="salon-iphone"]').count(), 0);
+    const pontajCard = page.locator('[data-app="fuck-ng"]');
+    assert.equal(await pontajCard.locator('.platform').count(), 1);
+    assert.match(await pontajCard.innerText(), /Android 10\+/);
+    assert.match(await pontajCard.innerText(), /PIN-ul primit separat/);
+    assert.match(await pontajCard.innerText(), /Confirmi instalarea în Android/);
     assert.equal(await page.locator('[data-app="trust"] a[href$=".apk"],[data-app="trust"] a[href*="releases/download"],[data-app="trust"] a[href*=".enc"]').count(), 0);
     const smsCard = page.locator('[data-app="sms-forward"]');
     assert.equal(await smsCard.locator('.platform').count(), 1);
@@ -109,7 +131,7 @@ const fingerprints = productFiles.map(file => [file, hash(file)]);
     assert.match(await page.locator('main').innerText(), /aplicație SMS implicită/);
     assert.equal(await page.locator('a[download]').getAttribute('href'), smsFeed.url);
     await page.goto(url);
-    console.log('PASS six app cards, exact Android/iPhone actions, SMS guide and original Trust/Frizerie URLs');
+    console.log('PASS seven app cards, exact Android/iPhone actions, SMS guide and original Trust/Frizerie URLs');
 
     const pageContract = await page.evaluate(() => ({ scripts: document.scripts.length, frames: document.querySelectorAll('iframe,object,embed').length, forms: document.forms.length, csp: document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.content, resources: [...document.querySelectorAll('[src],link[href]')].map(node => node.src || node.href) }));
     assert.equal(pageContract.scripts, 0); assert.equal(pageContract.frames, 0); assert.equal(pageContract.forms, 0);
