@@ -1,11 +1,11 @@
 {
-  "version": "1.0.6",
-  "versionCode": 7,
+  "version": "1.0.7",
+  "versionCode": 8,
   "applicationId": "ro.caiuspoputa.husablocareecran",
-  "bytes": 8703563,
-  "sha256": "d06add231006275ec49bdbe5777737d80335cf4a760181e729f229a3b45bc20f",
+  "bytes": 8666699,
+  "sha256": "e2ec84a856a875540ece4650ab17b6bbb48fbfc10ac529e948df6b113aa9c0f0",
   "signingCertificateSha256": "95c79cbc9e68e31611c477f8cc27050a682b4ee616a5c25d6cbc40005f1d2bf6",
   "minSdk": 26,
-  "url": "https://caiuspoputa-debug.github.io/aplicatii/downloads/husa/1.0.6/Husa-Blocare-Ecran-1.0.6.apk",
-  "releaseNotes": "Icon 3D nou, cu fundal transparent și fără lacăt. Funcționalitatea aplicației rămâne neschimbată."
+  "url": "https://caiuspoputa-debug.github.io/aplicatii/downloads/husa/1.0.7/Husa-Blocare-Ecran-1.0.7.apk",
+  "releaseNotes": "Icon 3D nou, modern și vibrant, cu fundal transparent și fără lacăt. Funcționalitatea aplicației rămâne neschimbată."
 }
