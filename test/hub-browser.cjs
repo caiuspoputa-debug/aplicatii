@@ -7,7 +7,7 @@ const { createHash } = require('node:crypto');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
 const expected = {
-  'salon-android': ["1.1.8", "https://caiuspoputa-debug.github.io/aplicatii/downloads/salon/1.1.8/Agenda-Salon-1.1.8.apk"],
+  'salon-android': ["1.1.9", "https://caiuspoputa-debug.github.io/aplicatii/downloads/salon/1.1.9/Agenda-Salon-1.1.9.apk"],
   'husa-android': ["1.0.6", "https://caiuspoputa-debug.github.io/aplicatii/downloads/husa/1.0.6/Husa-Blocare-Ecran-1.0.6.apk"],
   'frizerie-android': ['5.0.17', 'https://github.com/caiuspoputa-debug/tool-upload-iphone/releases/download/v5.0.17/Agenda-Frizerie-5.0.17.apk'],
   'frizerie-iphone': ['5.0.17', 'https://caiuspoputa-debug.github.io/tool-upload-iphone/'],
