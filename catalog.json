@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "apps": [
     {
       "id": "salon",
       "name": "Agenda Salon",
       "android": {
-        "version": "1.1.7",
-        "versionCode": 42,
-        "bytes": 5186331,
-        "url": "https://caiuspoputa-debug.github.io/aplicatii/downloads/salon/1.1.7/Agenda-Salon-1.1.7.apk",
-        "sha256": "e63fd642c94a07549a7053bbd85f1e9679f102c3625dbf9354a592421ab1ee1d",
-        "installationGuideUrl": "https://caiuspoputa-debug.github.io/aplicatii/downloads/salon/1.1.7/Agenda-Salon-Instalare.pdf",
-        "userGuideUrl": "https://caiuspoputa-debug.github.io/aplicatii/downloads/salon/1.1.7/Agenda-Salon-Utilizare.pdf"
+        "version": "1.1.8",
+        "versionCode": 43,
+        "bytes": 5190427,
+        "url": "https://caiuspoputa-debug.github.io/aplicatii/downloads/salon/1.1.8/Agenda-Salon-1.1.8.apk",
+        "sha256": "978dbc7cdede643692792884a99627f9a1d00b61f4f6d12a99595af6f8dc5296",
+        "installationGuideUrl": "https://caiuspoputa-debug.github.io/aplicatii/downloads/salon/1.1.8/Agenda-Salon-Instalare.pdf",
+        "userGuideUrl": "https://caiuspoputa-debug.github.io/aplicatii/downloads/salon/1.1.8/Agenda-Salon-Utilizare.pdf"
       },
       "iphone": null
     },
